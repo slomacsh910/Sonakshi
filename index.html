@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>A Little Pocket of Happy — Sonakshi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--rose:#d96f98;--rose-dark:#a94872;--pink:#ffe0eb;--blush:#fff0f5;--cream:#fffaf6;--ink:#684654;--muted:#94717f;--lav:#eee7ff;--gold:#f3c96a;--shadow:0 24px 70px rgba(155,76,112,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:24px 14px;display:grid;place-items:center;overflow-x:hidden;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 12%,#fff 0,transparent 27%),radial-gradient(ellipse at 90% 18%,#f6eaff 0,transparent 25%),linear-gradient(145deg,#fff7f8,#ffe6ef 54%,#f7eaff)}
+body:before,body:after{content:'✿';position:fixed;z-index:0;color:#efb4ca;opacity:.28;font-size:180px;pointer-events:none;animation:slowspin 32s linear infinite}
+body:before{left:-55px;top:5%}body:after{right:-45px;bottom:0;font-size:220px;animation-direction:reverse}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.shell{width:min(760px,100%);position:relative;z-index:1}
+.topline{display:flex;align-items:center;justify-content:space-between;padding:0 8px 12px;color:#a67a8c;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.topline .tiny-heart{color:var(--rose);font-size:1.1rem}
+.card{position:relative;overflow:hidden;min-height:540px;padding:clamp(24px,6vw,58px);border:1px solid rgba(255,255,255,.95);border-radius:34px;background:rgba(255,255,255,.84);box-shadow:var(--shadow);text-align:center;backdrop-filter:blur(12px)}
+.card:before{content:'';position:absolute;inset:10px;border:1px dashed #f2cad8;border-radius:26px;pointer-events:none}
+.screen{display:none;position:relative;z-index:1;animation:appear .55s cubic-bezier(.2,.8,.2,1)}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.eyebrow{font-size:.76rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:#b57b91;margin:8px 0 12px}
+h1,h2{font-family:'Playfair Display',Georgia,serif;color:var(--rose-dark);font-weight:700}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.08;margin:8px 0 16px}
+h2{font-size:clamp(1.55rem,5vw,2.2rem);margin:8px 0 12px}
+p{font-size:clamp(1rem,2.8vw,1.12rem);line-height:1.75;margin:12px auto;max-width:540px}
+.subtle{font-size:.88rem;color:var(--muted)}
+.hero-art{width:150px;height:150px;margin:8px auto 18px;display:grid;place-items:center;border-radius:50%;font-size:5.1rem;background:linear-gradient(145deg,#fff6fa,#ffe1ec);box-shadow:inset 0 0 0 8px #ffffffa8,0 12px 32px #d987a522;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.btn{appearance:none;border:0;border-radius:999px;padding:14px 23px;margin:8px 5px;background:linear-gradient(135deg,#e98db0,#c75e89);color:white;font:700 .98rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 9px 20px #c75e8930;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 13px 24px #c75e8940;filter:saturate(1.08)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.secondary{background:#fff;color:var(--rose-dark);border:1px solid #f1c4d5;box-shadow:none}
+.btn:focus-visible,input:focus-visible,.tap-card:focus-visible,.cat-button:focus-visible{outline:3px solid #aa6cfe;outline-offset:4px}
+.input-wrap{margin:22px auto 10px;max-width:280px}
+input{width:100%;padding:16px 18px;border:1.5px solid #efbfd1;border-radius:17px;background:#fffafd;color:var(--ink);font:700 1.2rem 'DM Sans',sans-serif;letter-spacing:.22em;text-align:center;outline:none}
+input::placeholder{color:#c6a3b1;letter-spacing:.12em}
+.status{min-height:26px;color:var(--rose-dark);font-size:.92rem;font-weight:700}
+.progress-dots{display:flex;justify-content:center;gap:7px;margin:0 0 24px}.progress-dots span{width:7px;height:7px;border-radius:20px;background:#f1cfdb}.progress-dots span.on{width:22px;background:var(--rose)}
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 20px}
+.tap-card{min-height:154px;padding:16px 10px;border:1px solid #f3d3df;border-radius:20px;background:linear-gradient(155deg,#fffafd,#fff0f5);color:var(--ink);cursor:pointer;transition:.25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tap-card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 12px 25px #bb70851a}.tap-card .symbol{font-size:2rem}.tap-card strong{font-size:.88rem;color:var(--rose-dark)}.tap-card small{font-size:.78rem;line-height:1.45;color:var(--muted)}.tap-card.revealed{background:linear-gradient(145deg,#fff0f5,#f5efff);border-color:#e7bfdc}
+.cat-stage{margin:20px auto 10px;max-width:440px;padding:22px 16px 18px;border-radius:28px;background:linear-gradient(145deg,#fff1f6,#f5efff);border:1px solid #f4d8e5}
+.cat-bubble{display:inline-block;position:relative;padding:9px 15px;border-radius:17px;background:white;color:#98677c;font-size:.9rem;box-shadow:0 5px 15px #a76b7f12;margin-bottom:10px}
+.cat-button{display:block;margin:0 auto;border:0;background:transparent;cursor:pointer;font-size:clamp(5.5rem,20vw,8rem);line-height:1.25;filter:drop-shadow(0 10px 8px #b8779020);transition:transform .15s;user-select:none}.cat-button:active{transform:scale(.9) rotate(-7deg)}
+.meter{height:12px;background:#f2dce6;border-radius:99px;max-width:330px;margin:17px auto 8px;overflow:hidden}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#f5a6c1,#c75e89);border-radius:99px;transition:width .35s}
+.counter{font-size:.9rem;color:#a36c82;font-weight:700}.paw-row{font-size:1.4rem;letter-spacing:5px;margin:8px}
+.rose-garden{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:430px;margin:24px auto;padding:20px;border-radius:26px;background:linear-gradient(160deg,#fff0f6,#f5efff);border:1px solid #f3d6e3}
+.rose{font-size:clamp(1.8rem,6vw,2.6rem);display:inline-block;opacity:0;transform:translateY(15px) scale(.4);animation:bloom .6s forwards}.rose:nth-child(3n){animation-delay:.12s}.rose:nth-child(3n+1){animation-delay:.24s}.rose:nth-child(4n){animation-delay:.36s}
+@keyframes bloom{to{opacity:1;transform:translateY(0) scale(1)}}
+.wish-box{margin:16px auto 8px;max-width:480px;padding:16px 18px;border-radius:18px;background:#fff9e9;border:1px solid #f4e3ad;color:#806b46;font-size:.95rem;line-height:1.6}
+.final-letter{max-width:500px;margin:22px auto 12px;padding:27px 22px;background:linear-gradient(145deg,#fffaf6,#fff0f5);border:1px solid #f0d0dc;border-radius:22px;box-shadow:0 10px 28px #ae64851a;position:relative}
+.final-letter:before{content:'✦';position:absolute;top:10px;right:15px;color:#e5b85f;font-size:1.3rem}.final-message{font-family:'Playfair Display',Georgia,serif;color:var(--rose-dark);font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:1.3;margin:12px 0}
+.signature{color:#a77c8d;font-size:.92rem;font-style:italic}
+.footer{font-size:.74rem;color:#b58e9e;text-align:center;margin:14px 0 0}
+.floaty{position:fixed;z-index:5;pointer-events:none;bottom:-35px;animation:floatUp var(--dur,4s) linear forwards;font-size:var(--size,22px)}@keyframes floatUp{to{transform:translate3d(var(--drift,20px),-110vh,0) rotate(35deg);opacity:0}}
+.sparkle{position:absolute;pointer-events:none;animation:sparkle .9s ease-out forwards}@keyframes sparkle{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(90deg);opacity:0}}
+@media(max-width:540px){body{padding:12px 9px}.card{min-height:570px;padding:35px 19px;border-radius:27px}.card:before{inset:7px;border-radius:20px}.note-grid{gap:7px}.tap-card{min-height:160px;padding:10px 6px}.tap-card strong{font-size:.78rem}.tap-card small{font-size:.72rem}.hero-art{width:130px;height:130px;font-size:4.5rem}.topline{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><span>✿ a little pocket of happy</span><span class="tiny-heart">made with ♡</span></div>
+  <main class="card" aria-live="polite">
+    <section id="welcome" class="screen active">
+      <div class="hero-art" aria-hidden="true">💌</div>
+      <div class="eyebrow">a tiny surprise for</div>
+      <h1>Sonakshi ♡</h1>
+      <p>Something small, sweet, and full of appreciation has been waiting here for you.</p>
+      <p class="subtle">No homework. No tricky questions. Just a little happiness. 🌷</p>
+      <button class="btn" onclick="show('unlock')">Unwrap your surprise <span aria-hidden="true"> ✨</span></button>
+      <div class="footer">please proceed with maximum cuteness</div>
+    </section>
+
+    <section id="unlock" class="screen">
+      <div class="hero-art" aria-hidden="true">🗝️</div>
+      <div class="eyebrow">the secret little entrance</div>
+      <h1>One tiny key...</h1>
+      <p>Enter the special date to open your surprise. ♡</p>
+      <div class="input-wrap"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="DDMMYYYY" aria-label="Enter the special date" onkeydown="if(event.key==='Enter')checkPin()"></div>
+      <div id="pinError" class="status" role="status"></div>
+      <button class="btn" onclick="checkPin()">Unlock the magic 💗</button>
+      <p class="subtle">A little secret between this page and you.</p>
+    </section>
+
+    <section id="appreciation" class="screen">
+      <div class="progress-dots"><span class="on"></span><span></span><span></span></div>
+      <div class="hero-art" aria-hidden="true">🌸</div>
+      <div class="eyebrow">first stop · a little appreciation</div>
+      <h1>Just because you're you</h1>
+      <p>Some people make the world feel a little brighter simply by being themselves. You deserve to be reminded that your friendship is appreciated.</p>
+      <p class="subtle">There are three tiny notes here. Tap each one to open it. ♡</p>
+      <div class="note-grid">
+        <button class="tap-card" id="note1" onclick="revealNote(1)"><span class="symbol">🌷</span><strong>A little thing</strong><small>tap to reveal</small></button>
+        <button class="tap-card" id="note2" onclick="revealNote(2)"><span class="symbol">✨</span><strong>A reminder</strong><small>tap to reveal</small></button>
+        <button class="tap-card" id="note3" onclick="revealNote(3)"><span class="symbol">🧸</span><strong>A thank-you</strong><small>tap to reveal</small></button>
+      </div>
+      <div id="notesStatus" class="status">0 of 3 little notes opened</div>
+      <button class="btn" id="toGame" onclick="show('game')" disabled style="opacity:.45;cursor:not-allowed">Continue to the kitty →</button>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="progress-dots"><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="eyebrow">second stop · the fluffiest mission</div>
+      <h1>Meet Mochi! 🐾</h1>
+      <p>This tiny kitty has one important request: <b>7 gentle pets</b>, please! Tap Mochi to fill the happiness meter.</p>
+      <div class="cat-stage">
+        <div id="catBubble" class="cat-bubble">psst... I like head scratches!</div>
+        <button id="cat" class="cat-button" aria-label="Pet Mochi the cat" onclick="petCat()">🐱</button>
+        <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+        <div class="counter" id="petCount">Happiness: 0 / 7</div>
+        <div class="paw-row" id="pawRow" aria-hidden="true">♡ ♡ ♡ ♡ ♡ ♡ ♡</div>
+      </div>
+      <div id="catFeedback" class="status" aria-live="polite">Mochi is patiently waiting...</div>
+      <button class="btn" id="roseButton" onclick="show('roses')" disabled style="opacity:.45;cursor:not-allowed">Collect your surprise 🌹</button>
+    </section>
+
+    <section id="roses" class="screen">
+      <div class="progress-dots"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      <div class="hero-art" aria-hidden="true">💐</div>
+      <div class="eyebrow">third stop · a garden just for you</div>
+      <h1>A bouquet of happy</h1>
+      <p>Mochi has officially approved this delivery. Here are a whole bunch of roses, just to make your day a little prettier. 🌹</p>
+      <div class="rose-garden" id="roseGarden" aria-label="A blooming garden of roses"></div>
+      <div class="wish-box">🌟 Tiny wish: may your days be filled with kind people, unexpected laughs, good surprises, and lots of reasons to smile.</div>
+      <button class="btn" onclick="show('final')">Open your last little note 💌</button>
+    </section>
+
+    <section id="final" class="screen">
+      <div class="hero-art" aria-hidden="true">💗</div>
+      <div class="eyebrow">one last thing...</div>
+      <h1>For Sonakshi</h1>
+      <div class="final-letter">
+        <div style="font-size:2rem">🌷</div>
+        <p class="final-message">Thank you for being my friend.</p>
+        <p class="signature">A little note, with lots of appreciation. ♡</p>
+      </div>
+      <p class="subtle">That's the whole message. Simple, but genuinely meant.</p>
+      <div style="font-size:1.6rem;margin-top:12px">🌸 💗 🌹 ✨ 🌷</div>
+      <button class="btn secondary" onclick="restart()">Replay the little surprise ↻</button>
+      <div class="footer">made to bring a smile to your day</div>
+    </section>
+  </main>
+  <div class="footer">a little kindness goes a long way · ♡</div>
+</div>
+<script>
+const secretDate = '30082012'; // Playful unlock only; this is not secure authentication.
+const notes = {
+  1: ['🌷','Friendship is made of little things','A kind word, a shared laugh, or simply being there can mean more than you know.'],
+  2: ['✨','Never forget your sparkle','You deserve good days, genuine smiles, and people who appreciate you just as you are.'],
+  3: ['🧸','A small thank-you','Thank you for being part of the little things that make friendship special.']
+};
+let openedNotes = new Set();
+let pets = 0;
+const catFaces = ['🐱','😺','😸','😽','😻','😹','😻'];
+const catLines = ['That was lovely!','A very good head pat!','Mochi says: prrrrr...','You have the magic touch!','One more and I might do a happy dance!','Mochi is VERY pleased.','PURR-FECT! Best human today!'];
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const next=document.getElementById(id); next.classList.add('active');
+  if(id==='roses') growRoses();
+  if(id==='final') celebration(28);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function checkPin(){
+  const input=document.getElementById('pin');
+  const value=input.value.replace(/\D/g,'');
+  const msg=document.getElementById('pinError');
+  if(value===secretDate){msg.textContent='Unlocked! A little magic awaits... ✨';input.blur();setTimeout(()=>show('appreciation'),500);}
+  else{msg.textContent='Not quite! Give that little key another try. 💗';input.value='';input.focus();}
+}
+function revealNote(n){
+  if(openedNotes.has(n)) return;
+  openedNotes.add(n);
+  const card=document.getElementById('note'+n),data=notes[n];
+  card.classList.add('revealed');
+  card.innerHTML=`<span class="symbol">${data[0]}</span><strong>${data[1]}</strong><small>${data[2]}</small>`;
+  document.getElementById('notesStatus').textContent=`${openedNotes.size} of 3 little notes opened ${openedNotes.size===3?'— all the love (friendship edition)! ♡':''}`;
+  if(openedNotes.size===3){const b=document.getElementById('toGame');b.disabled=false;b.style.opacity='1';b.style.cursor='pointer';b.textContent='All notes opened! Meet the kitty →';celebration(8);}
+}
+function petCat(){
+  if(pets>=7)return;
+  pets++;
+  document.getElementById('cat').textContent=catFaces[pets-1];
+  document.getElementById('petCount').textContent=`Happiness: ${pets} / 7`;
+  document.getElementById('meterFill').style.width=(pets/7*100)+'%';
+  document.getElementById('pawRow').textContent='🐾 '.repeat(pets)+'♡ '.repeat(7-pets);
+  document.getElementById('catFeedback').textContent=catLines[pets-1];
+  document.getElementById('catBubble').textContent=pets===7?'I LOVE YOU, KIND HUMAN!':'purrrrr...';
+  if(pets===7){const b=document.getElementById('roseButton');b.disabled=false;b.style.opacity='1';b.style.cursor='pointer';b.textContent='Mochi unlocked your roses! 🌹';celebration(15);}
+  else sparkleAt(document.getElementById('cat'));
+}
+function growRoses(){
+  const garden=document.getElementById('roseGarden');
+  if(garden.dataset.grown==='yes')return;
+  garden.dataset.grown='yes';
+  const flowers=['🌹','🌷','🌸','🌹','💐','🌹','🌺','🌷','🌹','🌸','🌹','🌼','🌷','🌹','💗'];
+  flowers.forEach((flower,i)=>{const span=document.createElement('span');span.className='rose';span.textContent=flower;span.style.animationDelay=(i*.075)+'s';garden.appendChild(span);});
+  setTimeout(()=>celebration(20),350);
+}
+function sparkleAt(target){
+  const box=target.getBoundingClientRect();
+  for(let i=0;i<7;i++){const s=document.createElement('span');s.className='sparkle';s.textContent=['✨','💗','✦'][i%3];s.style.left=(box.left+box.width/2)+'px';s.style.top=(box.top+box.height/2)+'px';s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.setProperty('--y',(Math.random()*-100-15)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950);}
+}
+function celebration(count){
+  const symbols=['💗','🌸','✨','🌷','♡'];
+  for(let i=0;i<count;i++){setTimeout(()=>{const el=document.createElement('span');el.className='floaty';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.setProperty('--dur',(3+Math.random()*2)+'s');el.style.setProperty('--size',(16+Math.random()*20)+'px');el.style.setProperty('--drift',(Math.random()*100-50)+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),5400);},i*55);}
+}
+function restart(){
+  openedNotes=new Set();pets=0;
+  document.getElementById('pin').value='';document.getElementById('pinError').textContent='';
+  const defaults=[['🌷','A little thing'],['✨','A reminder'],['🧸','A thank-you']];
+  defaults.forEach((d,i)=>{const el=document.getElementById('note'+(i+1));el.className='tap-card';el.innerHTML=`<span class="symbol">${d[0]}</span><strong>${d[1]}</strong><small>tap to reveal</small>`;});
+  const next=document.getElementById('toGame');next.disabled=true;next.style.opacity='.45';next.style.cursor='not-allowed';next.textContent='Continue to the kitty →';
+  document.getElementById('notesStatus').textContent='0 of 3 little notes opened';
+  document.getElementById('cat').textContent='🐱';document.getElementById('petCount').textContent='Happiness: 0 / 7';document.getElementById('meterFill').style.width='0%';document.getElementById('pawRow').textContent='♡ ♡ ♡ ♡ ♡ ♡ ♡';document.getElementById('catFeedback').textContent='Mochi is patiently waiting...';document.getElementById('catBubble').textContent='psst... I like head scratches!';
+  const roseButton=document.getElementById('roseButton');roseButton.disabled=true;roseButton.style.opacity='.45';roseButton.style.cursor='not-allowed';roseButton.textContent='Collect your surprise 🌹';
+  const garden=document.getElementById('roseGarden');garden.innerHTML='';delete garden.dataset.grown;
+  show('welcome');
+}
+</script>
+</body>
+</html>
